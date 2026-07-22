@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maple Nest PG — Homely stays near Whitefield, Bengaluru</title>
+<title>Sri Raksha PG for Ladies — Homely stays near Whitefield, Bengaluru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -22,13 +22,21 @@
     --line: rgba(28,36,32,0.12);
     --radius: 14px;
   }
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+    .reveal.in-view{opacity:1;transform:translateY(0);}
+  }
+  a, button, .room-card, .amenity, .testi-card, .gallery-grid img, .mosaic img, .btn, .navlinks a{
+    transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease, opacity .25s ease;
+  }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
     background:var(--bg);
     color:var(--ink);
-    font-family:'Inter',sans-serif;
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:400;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
@@ -77,8 +85,13 @@
   .logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px;}
   .logo span{color:var(--marigold-dark);}
   .navlinks{display:flex;gap:30px;font-size:14.5px;font-weight:500;}
-  .navlinks a{color:var(--ink-soft);transition:color .15s;}
+  .navlinks a{color:var(--ink-soft);position:relative;padding-bottom:2px;}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;
+    background:var(--marigold-dark);transition:width .25s ease;
+  }
   .navlinks a:hover{color:var(--ink);}
+  .navlinks a:hover::after{width:100%;}
   .navlinks{display:none;}
   @media(min-width:860px){ .navlinks{display:flex;} }
   .btn{
@@ -130,6 +143,11 @@
     overflow:hidden;border:1px solid var(--line);
     display:flex;flex-direction:column;
   }
+  .room-card:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(54,33,56,0.14);}
+  .amenity:hover{transform:translateY(-3px);}
+  .testi-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(54,33,56,0.10);}
+  .gallery-grid img:hover, .mosaic img:hover{transform:scale(1.035);}
+  .gallery-grid img, .mosaic img{transition:transform .4s ease;}
   .room-card img{height:190px;object-fit:cover;}
   .room-body{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column;}
   .room-tag{
@@ -233,7 +251,11 @@
   form label{font-size:12.5px;font-weight:600;color:var(--teal);}
   form input,form select,form textarea{
     width:100%;padding:11px 13px;border-radius:8px;border:1px solid var(--line);
-    font-family:'Inter',sans-serif;font-size:14px;background:#fff;color:var(--ink);
+    font-family:'Bricolage Grotesque',sans-serif;font-size:14px;background:#fff;color:var(--ink);
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  form input:focus,form select:focus,form textarea:focus{
+    outline:none;border-color:var(--marigold-dark);box-shadow:0 0 0 3px rgba(219,158,62,0.25);
   }
   form textarea{resize:vertical;min-height:70px;}
   form .btn{margin-top:6px;width:fit-content;}
@@ -246,7 +268,7 @@
 
 <header>
   <nav class="wrap">
-    <div class="logo">Maple Nest <span>PG</span></div>
+    <div class="logo">Sri Raksha <span>PG for Ladies</span></div>
     <div class="navlinks">
       <a href="#rooms">Rooms</a>
       <a href="#amenities">Amenities</a>
@@ -263,8 +285,8 @@
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">Whitefield, Bengaluru</div>
-      <h1>A home base for<br><span class="accent-serif">your Bengaluru chapter</span></h1>
-      <p class="lead">Fully furnished sharing rooms, home-style meals and a community that looks out for each other — five minutes from ITPL and a short ride from Whitefield's tech parks.</p>
+      <h1>A safe home base for<br><span class="accent-serif">your Bengaluru chapter</span></h1>
+      <p class="lead">Fully furnished sharing rooms for women, home-style meals and a community that looks out for each other — five minutes from ITPL and a short ride from Whitefield's tech parks.</p>
       <div class="hero-cta">
         <a href="#contact" class="btn btn-marigold">Book a visit</a>
         <a href="#rooms" class="btn btn-ghost">See rooms &amp; rent</a>
@@ -276,9 +298,9 @@
       </div>
     </div>
     <div class="mosaic">
-      <div class="m1"><img src="https://picsum.photos/seed/maplenest-room/600/900" alt="Furnished PG room"></div>
-      <div><img src="https://picsum.photos/seed/maplenest-common/600/400" alt="Common area"></div>
-      <div><img src="https://picsum.photos/seed/maplenest-dining/600/400" alt="Dining area"></div>
+      <div class="m1"><img src="https://picsum.photos/seed/sriraksha-room/600/900" alt="Furnished PG room"></div>
+      <div><img src="https://picsum.photos/seed/sriraksha-common/600/400" alt="Common area"></div>
+      <div><img src="https://picsum.photos/seed/sriraksha-dining/600/400" alt="Dining area"></div>
     </div>
   </div>
 </section>
@@ -295,13 +317,13 @@
 
 <section id="rooms">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Rooms &amp; rent</div>
       <h2>Pick your sharing, know the price upfront</h2>
     </div>
     <div class="room-cards">
-      <div class="room-card">
-        <img src="https://picsum.photos/seed/maplenest-single/600/400" alt="Single sharing room">
+      <div class="room-card reveal">
+        <img src="https://picsum.photos/seed/sriraksha-single/600/400" alt="Single sharing room">
         <div class="room-body">
           <div class="room-tag">Single sharing</div>
           <h3>Your own room</h3>
@@ -313,8 +335,8 @@
           <div class="price-row"><b>₹14,500</b><span>per month, ₹15,000 deposit</span></div>
         </div>
       </div>
-      <div class="room-card">
-        <img src="https://picsum.photos/seed/maplenest-twin/600/400" alt="Twin sharing room">
+      <div class="room-card reveal">
+        <img src="https://picsum.photos/seed/sriraksha-twin/600/400" alt="Twin sharing room">
         <div class="room-body">
           <div class="room-tag">Twin sharing</div>
           <h3>Share with one roommate</h3>
@@ -326,8 +348,8 @@
           <div class="price-row"><b>₹10,200</b><span>per month, ₹10,000 deposit</span></div>
         </div>
       </div>
-      <div class="room-card">
-        <img src="https://picsum.photos/seed/maplenest-triple/600/400" alt="Triple sharing room">
+      <div class="room-card reveal">
+        <img src="https://picsum.photos/seed/sriraksha-triple/600/400" alt="Triple sharing room">
         <div class="room-body">
           <div class="room-tag">Triple sharing</div>
           <h3>Budget-friendly stay</h3>
@@ -345,8 +367,8 @@
 
 <section class="schedule-section">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Life at Maple Nest</div>
+    <div class="section-head reveal">
+      <div class="eyebrow">Life at Sri Raksha</div>
       <h2>A day in the PG</h2>
       <p>Structured enough to feel safe, relaxed enough to feel like home.</p>
     </div>
@@ -362,68 +384,68 @@
 
 <section id="amenities">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Amenities</div>
       <h2>Everything covered in your rent</h2>
     </div>
     <div class="amenity-grid">
-      <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v6a3 3 0 0 1-6 0V2M12 8v14"/></svg><h4>3 meals a day</h4><p>Home-cooked, rotating weekly menu</p></div>
-      <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 16 0"/><path d="M1 8a12 12 0 0 1 22 0"/><circle cx="12" cy="18" r="1.5"/></svg><h4>100 Mbps wifi</h4><p>Across rooms and common areas</p></div>
-      <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg><h4>Laundry twice a week</h4><p>Wash and fold, no extra charge</p></div>
-      <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><h4>CCTV &amp; security guard</h4><p>Round-the-clock building security</p></div>
-      <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><h4>Common lounge</h4><p>TV, board games, study tables</p></div>
-      <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg><h4>Power backup</h4><p>Generator support for outages</p></div>
-      <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><h4>Live-in warden</h4><p>On-site support for daily needs</p></div>
-      <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg><h4>RO drinking water</h4><p>Purified water on every floor</p></div>
+      <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M18 2v6a3 3 0 0 1-6 0V2M12 8v14"/></svg><h4>3 meals a day</h4><p>Home-cooked, rotating weekly menu</p></div>
+      <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 16 0"/><path d="M1 8a12 12 0 0 1 22 0"/><circle cx="12" cy="18" r="1.5"/></svg><h4>100 Mbps wifi</h4><p>Across rooms and common areas</p></div>
+      <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg><h4>Laundry twice a week</h4><p>Wash and fold, no extra charge</p></div>
+      <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><h4>CCTV &amp; security guard</h4><p>Round-the-clock building security</p></div>
+      <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><h4>Common lounge</h4><p>TV, board games, study tables</p></div>
+      <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg><h4>Power backup</h4><p>Generator support for outages</p></div>
+      <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><h4>Live-in warden</h4><p>On-site support for daily needs</p></div>
+      <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg><h4>RO drinking water</h4><p>Purified water on every floor</p></div>
     </div>
   </div>
 </section>
 
 <section id="gallery">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Gallery</div>
       <h2>A closer look around</h2>
     </div>
     <div class="gallery-grid">
-      <img class="g-tall" src="https://picsum.photos/seed/maplenest-g1/500/700" alt="PG bedroom">
-      <img src="https://picsum.photos/seed/maplenest-g2/500/300" alt="Dining hall">
-      <img src="https://picsum.photos/seed/maplenest-g3/500/300" alt="Study lounge">
-      <img class="g-tall" src="https://picsum.photos/seed/maplenest-g4/500/700" alt="Balcony view">
-      <img src="https://picsum.photos/seed/maplenest-g5/500/300" alt="Washroom">
-      <img src="https://picsum.photos/seed/maplenest-g6/500/300" alt="Building exterior">
+      <img class="g-tall" src="https://picsum.photos/seed/sriraksha-g1/500/700" alt="PG bedroom">
+      <img src="https://picsum.photos/seed/sriraksha-g2/500/300" alt="Dining hall">
+      <img src="https://picsum.photos/seed/sriraksha-g3/500/300" alt="Study lounge">
+      <img class="g-tall" src="https://picsum.photos/seed/sriraksha-g4/500/700" alt="Balcony view">
+      <img src="https://picsum.photos/seed/sriraksha-g5/500/300" alt="Washroom">
+      <img src="https://picsum.photos/seed/sriraksha-g6/500/300" alt="Building exterior">
     </div>
   </div>
 </section>
 
 <section id="testimonials">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Reviews</div>
       <h2>What residents say</h2>
     </div>
     <div class="testi-grid">
-      <div class="testi-card">
+      <div class="testi-card reveal">
         <span class="quote-mark">"</span>
         <p>Moved here for my first job and it genuinely made settling into Bengaluru easy. Food is home-like and the warden checks in if you're unwell.</p>
         <div class="testi-person">
-          <img class="testi-avatar" src="https://picsum.photos/seed/maplenest-p1/100/100" alt="">
+          <img class="testi-avatar" src="https://picsum.photos/seed/sriraksha-p1/100/100" alt="">
           <div><b>Ananya R.</b><span>Working professional, 8 months</span></div>
         </div>
       </div>
-      <div class="testi-card">
+      <div class="testi-card reveal">
         <span class="quote-mark">"</span>
         <p>Walking distance from ITPL which saves me an hour of commute daily. Rooms are clean and wifi barely ever drops during calls.</p>
         <div class="testi-person">
-          <img class="testi-avatar" src="https://picsum.photos/seed/maplenest-p2/100/100" alt="">
-          <div><b>Karthik S.</b><span>Software engineer, 1 year</span></div>
+          <img class="testi-avatar" src="https://picsum.photos/seed/sriraksha-p2/100/100" alt="">
+          <div><b>Priya N.</b><span>Software engineer, 1 year</span></div>
         </div>
       </div>
-      <div class="testi-card">
+      <div class="testi-card reveal">
         <span class="quote-mark">"</span>
         <p>As a parent, the CCTV updates and the fact that there's always a warden on the floor gave me real peace of mind sending my daughter here.</p>
         <div class="testi-person">
-          <img class="testi-avatar" src="https://picsum.photos/seed/maplenest-p3/100/100" alt="">
+          <img class="testi-avatar" src="https://picsum.photos/seed/sriraksha-p3/100/100" alt="">
           <div><b>Meena D.</b><span>Parent of a resident</span></div>
         </div>
       </div>
@@ -434,7 +456,7 @@
 <section id="location">
   <div class="wrap loc-grid">
     <div>
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="eyebrow">Location</div>
         <h2>Right in the middle of Whitefield</h2>
       </div>
@@ -446,20 +468,20 @@
         <li>Kadugodi bus depot <span>1.8 km</span></li>
       </ul>
     </div>
-    <div class="map-box">
+    <a class="map-box" href="https://maps.app.goo.gl/qyDT7Zau7nAmrRGSA" target="_blank" rel="noopener" style="text-decoration:none;">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11.4A7 7 0 0 0 5 9.6C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.4"/></svg>
-      Interactive map goes here
-    </div>
+      Open Sri Raksha PG for Ladies on Google Maps
+    </a>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap about-grid">
-    <img src="https://picsum.photos/seed/maplenest-about/600/700" alt="Maple Nest PG building">
+    <img src="https://picsum.photos/seed/sriraksha-about/600/700" alt="Sri Raksha PG for Ladies building">
     <div class="about-copy">
       <div class="eyebrow">About us</div>
       <h2 style="font-size:clamp(26px,3.4vw,34px);margin:12px 0 16px;">Run by a family that's housed 200+ residents since 2018</h2>
-      <p>Maple Nest started as a single building of 12 rooms and has grown on word of mouth from residents and their parents. We keep our floors small on purpose — every resident is someone the warden knows by name, not a room number.</p>
+      <p>Sri Raksha PG for Ladies started as a single building of 12 rooms and has grown on word of mouth from residents and their parents. We keep our floors small on purpose — every resident is someone the warden knows by name, not a room number.</p>
       <p>No brokerage, transparent pricing, and a team that's reachable on call every day of the week.</p>
     </div>
   </div>
@@ -474,7 +496,7 @@
       <div class="contact-methods">
         <div class="contact-method"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg> +91 98765 43210</div>
         <div class="contact-method"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 13.9c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c-.1-.1-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2z"/></svg> WhatsApp us</div>
-        <div class="contact-method"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> hello@maplenestpg.in</div>
+        <div class="contact-method"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> hello@srirakshapg.in</div>
       </div>
     </div>
     <form onsubmit="return false;">
@@ -502,10 +524,20 @@
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Maple Nest PG, Whitefield, Bengaluru. All placeholder content — replace with real details before launch.</div>
+    <div>© 2026 Sri Raksha PG for Ladies, Whitefield, Bengaluru. All placeholder content — replace with real details before launch.</div>
     <div>Built for demonstration purposes</div>
   </div>
 </footer>
 
+<script>
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+  }
+</script>
 </body>
 </html>
